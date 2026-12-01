@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+# stock firmware dumps: device-specific, may contain vendor Wi-Fi credentials/keys
+backups/
+# per-device deploy records (IPs/MACs of your network)
+inventory/
+*.part
