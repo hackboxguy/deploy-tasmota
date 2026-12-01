@@ -5,3 +5,6 @@ backups/
 # per-device deploy records (IPs/MACs of your network)
 inventory/
 *.part
+
+# site-specific Claude Code context (IPs, SSID, device list)
+CLAUDE.local.md
