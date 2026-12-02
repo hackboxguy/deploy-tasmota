@@ -1,5 +1,5 @@
 {
-  "description": "XY-WFUSB / Sinilink USB power switch (ESP8285, 2MB, one relay on USB VBUS)",
+  "description": "XY-WFUSB / Sinilink USB power switch (ESP8285, 2MB, electronic switch on USB VBUS, rated 3.5-20V/5A)",
   "chip_match": "ESP8285",
   "flash_size": "2MB",
   "flash_mode": "dout",
@@ -7,7 +7,7 @@
   "template": {"NAME": "XY-WFUSB", "GPIO": [1, 1, 0, 1, 32, 224, 0, 0, 0, 0, 320, 0, 544, 0], "FLAG": 0, "BASE": 18},
   "commands": ["SetOption128 1"],
   "notes": [
-    "Relay switches only USB VBUS (5V); D+/D- are passed through and cannot be disconnected.",
+    "An electronic switch (likely MOSFET, not a relay) switches only USB VBUS; manufacturer rating 3.5-20V / 5A. D+/D- are passed through and cannot be disconnected.",
     "SetOption128 1 disables the HTTP Referer check so curl/scripts can use /cm without a Referer header."
   ]
 }

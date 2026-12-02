@@ -87,7 +87,9 @@ Create `devices/<name>.json`:
 
 ### xy-wfusb (XY-WFUSB / Sinilink USB switch)
 - ESP8285 with 2 MB of built-in flash. Needs flash mode `dout`.
-- The relay switches only USB VBUS. D+/D- pass straight through, so data can't be disconnected.
+- Power is switched by an electronic switch (likely a MOSFET, not a relay) on USB VBUS only; rated 3.5–20V / 5A
+  per the manufacturer (unverified above 5V). D+/D- pass straight through, so data can't be disconnected.
+  USB-C PD can't negotiate 12V/20V through it (no CC lines on USB-A); QC can, since it signals over D+/D-.
 - `SetOption128 1`: in Tasmota 16 the HTTP Referer check is on by default. Requests without a `Referer` header
   (curl, scripts, Home Assistant) then get an empty reply after about 2 s on every path except `/`.
 - Control: `curl "http://<ip>/cm?cmnd=Power%20ON"` (`OFF`, `TOGGLE`, `Power` to read the state).

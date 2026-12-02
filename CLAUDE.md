@@ -54,7 +54,9 @@ PC USB -> [Tasmota USB switcher] -> CP2102 USB-UART -> 4-pin bed-of-nails clip -
    passwords give a different message. `WifiScan 1`, wait about 10 s, then `WifiScan` lists what the device sees.
    (A real incident: an extra `_` in the SSID.)
 7. **ESP8285 = flash mode `dout`.** The XY-WFUSB is an ESP8285H16 with 2 MB flash.
-8. The XY-WFUSB relay switches **only USB VBUS**. D+/D- pass through, so data can't be disconnected.
+8. The XY-WFUSB switches **only USB VBUS** with an electronic switch (likely a MOSFET; it is **not** a relay, despite
+   Tasmota calling GPIO5 "Relay1"). Manufacturer rating 3.5–20V / 5A, so 12V is in range (only 5V tested so far).
+   D+/D- pass through, so data can't be disconnected. PD can't negotiate >5V through USB-A; QC can.
 9. ESP8266 web server handles one request at a time. Space out HTTP calls and retry once.
 
 ## Working rules
